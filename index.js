@@ -1,9 +1,12 @@
 import express from 'express'
 import { sequelize } from './database.js'
+import produtoRoutes from './routes/ProdutoRoutes.js'
 
 const app = express()
 
 app.use(express.json())
+
+app.use('/produtos', produtoRoutes)
 
 app.get('/', (req, res) => {
     res.send("Funcionando")
